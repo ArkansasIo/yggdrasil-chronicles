@@ -267,7 +267,7 @@ export function YggdrasilDashboard({ profile, hasSave, onSave, difficulty, onDif
                 </>
               ) : panel.title === 'Bestiary' ? (
                 <>
-                  <div className="bestiary-feature"><Image src="/bellkeeper-bestiary.png" alt="The Bellkeeper in bark-and-iron armor at the Thorn Gate" width={800} height={1000} className="bestiary-art" /><div><span className="gold-kicker">OATHBOUND · GATE WARDEN</span><h3>The Bellkeeper</h3><p>A keeper who has mistaken silence for safety. Its cracked bell turns aside careless blows and unsettles the unwary.</p><div className="bestiary-facts"><span>Threat<strong>Unmeasured</strong></span><span>Weakness<strong>Resonance</strong></span><span>Last seen<strong>Thorn Gate</strong></span></div></div></div>
+                  <div className="bestiary-feature"><Image src="/yggdrasil-chronicles/bellkeeper-bestiary.png" alt="The Bellkeeper in bark-and-iron armor at the Thorn Gate" width={800} height={1000} className="bestiary-art" /><div><span className="gold-kicker">OATHBOUND · GATE WARDEN</span><h3>The Bellkeeper</h3><p>A keeper who has mistaken silence for safety. Its cracked bell turns aside careless blows and unsettles the unwary.</p><div className="bestiary-facts"><span>Threat<strong>Unmeasured</strong></span><span>Weakness<strong>Resonance</strong></span><span>Last seen<strong>Thorn Gate</strong></span></div></div></div>
                   <p className="dialog-intro">Field note: listen for the iron ring before the keeper raises its bell.</p>
                 </>
               ) : panel.title === 'World Lore' ? (
