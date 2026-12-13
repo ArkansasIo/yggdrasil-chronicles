@@ -331,12 +331,19 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--primary); o
 .setting-option { margin-top: 8px; padding: 9px 11px; border-radius: 6px; background: rgba(17, 26, 23, .95); }
 .setting-option .quiet-button { min-width: 84px; }
 .full-button { justify-content: center; width: 100%; margin-top: 18px; }
-.save-slot { display: flex; align-items: center; gap: 12px; min-height: 66px; margin-top: 6px; padding: 7px; border: 1px solid rgba(255, 213, 74, .28); border-radius: 6px; background: rgba(17, 26, 23, .95); }
+.save-slot-list { display: grid; gap: 6px; }
+.save-slot { display: flex; align-items: center; gap: 10px; min-height: 66px; margin-top: 6px; padding: 7px; border: 1px solid rgba(255, 213, 74, .28); border-radius: 6px; background: rgba(17, 26, 23, .95); }
 .save-slot > span:first-child { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255, 213, 74, .4); border-radius: 5px; color: var(--primary); }
-.save-slot > div { display: flex; flex: 1; flex-direction: column; }
-.save-slot strong { font-size: 13px; }
-.save-slot small { color: var(--muted); font-size: 11px; }
-.save-slot > button { min-height: 40px; padding: 0 10px; border: 1px solid rgba(255, 213, 74, .4); border-radius: 5px; background: rgba(255, 213, 74, .13); color: var(--primary); cursor: pointer; }
+.save-slot > div { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+.save-slot strong { font-size: 14px; }
+.save-slot small { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.save-slot > button, .save-slot-actions button, .save-slot-confirm button { min-height: 44px; padding: 0 10px; border: 1px solid rgba(255, 213, 74, .4); border-radius: 5px; background: rgba(255, 213, 74, .13); color: var(--primary); cursor: pointer; }
+.save-slot-actions { display: flex !important; flex: 0 0 auto !important; flex-direction: row !important; gap: 5px; }
+.save-slot-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.save-slot-actions .save-replace, .save-slot-confirm .save-cancel { border-color: rgba(243, 234, 213, .25); background: transparent; color: var(--muted); }
+.save-slot-confirm { align-items: center; flex-basis: 100%; flex-direction: row !important; flex-wrap: wrap; gap: 5px; }
+.save-slot-confirm small { width: 100%; }
+.save-slot-confirm button { min-width: 60px; }
 .credits-screen { align-items: center; text-align: center; }
 .credits-screen > .quiet-button { align-self: flex-start; }
 .credits-screen > p:not(.gold-kicker) { margin: 9px 0 0; color: var(--muted); }

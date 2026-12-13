@@ -1,9 +1,9 @@
 import { ENEMIES, ITEMS, STARTING_QUESTS, enemyById } from './data';
 import type { GameAction, GameState, Player } from './types';
 export const SAVE_KEY = 'yggdrasil-chronicles-save-v1';
-export function createNewGame(name='Wayfarer'): GameState {
+export function createNewGame(name='Wayfarer', character?: GameState['character']): GameState {
  const player:Player={name:name.trim().slice(0,20)||'Wayfarer',level:1,xp:0,health:100,maxHealth:100,mana:60,maxMana:60,gold:25,attributes:{might:8,agility:8,vitality:10,intellect:7,spirit:7},inventory:[ITEMS[0],ITEMS[1],ITEMS[2]],equipment:{weapon:ITEMS[0],chest:ITEMS[2]},quests:STARTING_QUESTS.map(q=>({...q})),defeated:[]};
- return {version:1,player,currentRealm:'verdant',currentRegion:'rootfall',activeEnemy:null,log:['Your journey begins beneath the World Tree.']};
+ return {version:1,player,...(character ? { character } : {}),currentRealm:'verdant',currentRegion:'rootfall',activeEnemy:null,log:['Your journey begins beneath the World Tree.']};
 }
 export function xpToNextLevel(level:number):number { return Math.floor(100*Math.pow(level,1.35)); }
 function log(state:GameState,message:string):GameState { return {...state,log:[message,...state.log].slice(0,30)}; }

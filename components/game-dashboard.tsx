@@ -6,15 +6,16 @@ import { createNewGame,reduceGame,xpToNextLevel } from '@/lib/game/engine';
 import { loadGame,saveGame } from '@/lib/game/storage';
 import { WorldCodex } from '@/components/world-codex';
 type Tab='world'|'character'|'inventory'|'quests'|'map'|'codex';
-export function GameDashboard({onExit}:{onExit?:()=>void}) {
- const [state,dispatch]=useReducer(reduceGame,undefined,()=>createNewGame());
+type GameDashboardProps = { onExit?: () => void; characterProfile?: { name: string; race: string; className: string; keepsake: string }; saveSlot?: number; onSave?: () => void }
+export function GameDashboard({onExit,characterProfile,saveSlot=1,onSave}:GameDashboardProps) {
+ const [state,dispatch]=useReducer(reduceGame,undefined,()=>createNewGame(characterProfile?.name ?? 'Wayfarer',characterProfile ? {race:characterProfile.race,className:characterProfile.className,keepsake:characterProfile.keepsake} : undefined));
  const [tab,setTab]=useState<Tab>('world');const [notice,setNotice]=useState('Your journey awaits.');
- useEffect(()=>{const saved=loadGame();if(saved)dispatch({type:'restore-save',state:saved});},[]);
+ useEffect(()=>{const saved=loadGame(saveSlot);if(saved)dispatch({type:'restore-save',state:saved});},[saveSlot]);
  
  const realm=useMemo(()=>REALMS.find(r=>r.id===state.currentRealm)??REALMS[0],[state.currentRealm]);
  const attack=()=>{if(!state.activeEnemy)return;const damage=7+state.player.attributes.might+(state.player.equipment.weapon?.power??0);const after=reduceGame(state,{type:'damage-enemy',amount:damage});dispatch({type:'damage-enemy',amount:damage});if(after.activeEnemy)dispatch({type:'damage-player',amount:after.activeEnemy.attack});};
  const tabs=[{id:'world' as const,label:'World',icon:Map},{id:'character' as const,label:'Character',icon:Shield},{id:'inventory' as const,label:'Inventory',icon:Backpack},{id:'quests' as const,label:'Quests',icon:ScrollText},{id:'map' as const,label:'Map',icon:Map},{id:'codex' as const,label:'Codex',icon:BookOpen}];
- return <section className="dashboard-shell"><header className="dashboard-header"><div><p className="eyebrow">The Shattered Realms</p><h1>{state.player.name}</h1><span>Level {state.player.level} · {realm.name}</span></div><button className="dash-action" onClick={()=>setNotice(saveGame(state)?'Game saved successfully.':'Save failed. Check browser storage settings.')}><Save size={16}/> Save</button></header>
+ return <section className="dashboard-shell"><header className="dashboard-header"><div><p className="eyebrow">The Shattered Realms</p><h1>{state.player.name}</h1><span>{state.character?.className ? `${state.character.className} · ` : ''}Level {state.player.level} · {realm.name}</span></div><button className="dash-action" onClick={()=>{const saved=saveGame(state,saveSlot);setNotice(saved?`Journey saved to slot ${saveSlot}.`:'Save failed. Check browser storage settings.');if(saved)onSave?.()}}><Save size={16}/> Save</button></header>
  <section className="status-grid">{[{label:'Health',value:state.player.health,max:state.player.maxHealth,icon:Heart},{label:'Mana',value:state.player.mana,max:state.player.maxMana,icon:WandSparkles},{label:'Experience',value:state.player.xp,max:xpToNextLevel(state.player.level),icon:Shield}].map(s=><div key={s.label}><s.icon size={15}/><span>{s.label}</span><strong>{s.value}/{s.max}</strong><i><b style={{width:(s.value/s.max*100)+'%'}}/></i></div>)}</section>
  <nav className="dashboard-tabs">{tabs.map(t=><button key={t.id} className={tab===t.id?'active':''} onClick={()=>setTab(t.id)}><t.icon size={15}/>{t.label}</button>)}</nav>
  <section className="dashboard-content">

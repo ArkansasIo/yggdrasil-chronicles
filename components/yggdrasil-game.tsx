@@ -1,28 +1,67 @@
 'use client'
 
-import { useState } from 'react'
-import { GameDashboard } from '@/components/game-dashboard'
+import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, Compass, Save, Volume2, VolumeX } from 'lucide-react'
+import { GameDashboard } from '@/components/game-dashboard'
+import { YggdrasilCharacterCreation } from '@/components/yggdrasil-character-creation'
+import { YggdrasilPrologue } from '@/components/yggdrasil-prologue'
+import { YggdrasilSaveSlots } from '@/components/yggdrasil-save-slots'
+import { defaultCharacter, type CharacterProfile, type CharacterStep } from '@/lib/yggdrasil-data'
+import { getSavedSlots, SAVE_SLOT_COUNT } from '@/lib/game/storage'
 
-type Screen = 'title' | 'chapter' | 'game' | 'options' | 'saves' | 'credits'
+type Screen = 'title' | 'creator' | 'prologue' | 'game' | 'options' | 'saves' | 'credits'
 
-const menuItems: { label: string; screen: Screen }[] = [
-  { label: 'Start', screen: 'chapter' },
-  { label: 'New Game', screen: 'chapter' },
-  { label: 'Continue', screen: 'game' },
-  { label: 'Save Slots', screen: 'saves' },
-  { label: 'Options', screen: 'options' },
-  { label: 'Credits', screen: 'credits' },
-]
+const menuItems = ['Start', 'New Game', 'Continue', 'Save Slots', 'Options', 'Credits'] as const
 
 export function YggdrasilGame() {
   const [screen, setScreen] = useState<Screen>('title')
+  const [savedSlots, setSavedSlots] = useState<number[]>([])
+  const [selectedSlot, setSelectedSlot] = useState(1)
+  const [replacementSlot, setReplacementSlot] = useState<number | null>(null)
+  const [profile, setProfile] = useState<CharacterProfile>({ ...defaultCharacter })
+  const [characterStep, setCharacterStep] = useState<CharacterStep>('Race')
+  const [prologuePage, setProloguePage] = useState(0)
   const [difficulty, setDifficulty] = useState('Normal')
   const [soundOn, setSoundOn] = useState(true)
   const [textSize, setTextSize] = useState('Standard')
 
-  const returnToMenu = () => setScreen('title')
-  const beginChapter = () => setScreen('chapter')
+  useEffect(() => {
+    setSavedSlots(getSavedSlots())
+  }, [])
+
+  const refreshSavedSlots = () => setSavedSlots(getSavedSlots())
+  const returnToMenu = () => {
+    refreshSavedSlots()
+    setReplacementSlot(null)
+    setScreen('title')
+  }
+  const beginNewJourney = (slot: number) => {
+    setSelectedSlot(slot)
+    setReplacementSlot(null)
+    setProfile({ ...defaultCharacter })
+    setCharacterStep('Race')
+    setProloguePage(0)
+    setScreen('creator')
+  }
+  const handleStart = () => {
+    if (savedSlots.length > 0) {
+      setSelectedSlot(savedSlots[0])
+      setScreen('game')
+      return
+    }
+    beginNewJourney(1)
+  }
+  const handleNewGame = () => {
+    const emptySlot = Array.from({ length: SAVE_SLOT_COUNT }, (_, index) => index + 1)
+      .find(slot => !savedSlots.includes(slot))
+    if (emptySlot) beginNewJourney(emptySlot)
+    else setScreen('saves')
+  }
+  const continueGame = () => {
+    if (savedSlots.length === 0) return
+    setSelectedSlot(savedSlots[0])
+    setScreen('game')
+  }
 
   return (
     <div className="game-shell">
@@ -54,18 +93,19 @@ export function YggdrasilGame() {
               </svg>
             </div>
             <p className="eyebrow">A tale written in the roots of the world</p>
-            <h1 className="game-title"><span>Yggdrasil</span><span>Chronicles</span></h1>
+            <h1 id="game-title" className="game-title"><span>Yggdrasil</span><span>Chronicles</span></h1>
             <p className="subtitle">The Shattered Realms</p>
             <div className="title-rule"><span /><i>✦</i><span /></div>
             <nav className="menu-list" aria-label="Main menu">
-              {menuItems.map((item, index) => (
+              {menuItems.map((label, index) => (
                 <button
-                  className={`menu-button ${index === 0 ? 'menu-button-primary' : ''}`}
-                  key={item.label}
-                  onClick={() => setScreen(item.screen)}
+                  className={`menu-button ${index === 0 ? 'menu-button-primary' : ''} ${label === 'Continue' && savedSlots.length === 0 ? 'menu-button-disabled' : ''}`}
+                  key={label}
+                  onClick={label === 'Start' ? handleStart : label === 'New Game' ? handleNewGame : label === 'Continue' ? continueGame : () => setScreen(label === 'Save Slots' ? 'saves' : label === 'Options' ? 'options' : 'credits')}
+                  disabled={label === 'Continue' && savedSlots.length === 0}
                 >
                   <span className="button-glyph" aria-hidden="true">◇</span>
-                  <span>{item.label}</span>
+                  <span>{label}</span>
                   <span className="button-glyph" aria-hidden="true">◇</span>
                 </button>
               ))}
@@ -74,25 +114,34 @@ export function YggdrasilGame() {
           </section>
         )}
 
-        {screen === 'chapter' && (
-          <section className="story-panel" aria-live="polite">
-            <button className="back-button" onClick={returnToMenu}><ArrowLeft size={16} /> Main menu</button>
-            <div className="chapter-kicker"><span>Prologue</span><i>✦</i><span>The First Fracture</span></div>
-            <h2 className="panel-title">When the sky broke</h2>
-            <div className="story-divider"><span /></div>
-            <p className="story-copy">On the night the stars went dark, the world-tree shuddered. Across the Nine Realms, its golden leaves turned to ash—and something ancient began to wake beneath the roots.</p>
-            <p className="story-copy">You remember the sound. A distant bell, ringing from a place that should not exist.</p>
-            <div className="story-quote">“Find the seed before the last light fades.”</div>
-            <div className="story-actions">
-              <button className="menu-button story-back" onClick={returnToMenu}><ArrowLeft size={16} /> Back</button>
-              <button className="menu-button menu-button-primary story-next" onClick={() => setScreen('game')}>
-                <span>Begin your journey</span><ArrowRight size={16} />
-              </button>
-            </div>
-          </section>
+        {screen === 'creator' && (
+          <YggdrasilCharacterCreation
+            profile={profile}
+            step={characterStep}
+            onProfileChange={setProfile}
+            onStepChange={setCharacterStep}
+            onTitleMenu={returnToMenu}
+            onReadPrologue={() => { setProloguePage(0); setScreen('prologue') }}
+          />
         )}
 
-        {screen === 'game' && <GameDashboard onExit={returnToMenu} />}
+        {screen === 'prologue' && (
+          <YggdrasilPrologue
+            page={prologuePage}
+            onPageChange={setProloguePage}
+            onEditCharacter={() => { setCharacterStep('Finish'); setScreen('creator') }}
+            onEnterWorld={() => setScreen('game')}
+          />
+        )}
+
+        {screen === 'game' && (
+          <GameDashboard
+            onExit={returnToMenu}
+            characterProfile={profile}
+            saveSlot={selectedSlot}
+            onSave={refreshSavedSlots}
+          />
+        )}
 
         {screen === 'options' && (
           <main className="standalone-panel" aria-labelledby="options-title">
@@ -106,14 +155,16 @@ export function YggdrasilGame() {
         )}
 
         {screen === 'saves' && (
-          <main className="standalone-panel" aria-labelledby="saves-title">
-            <button className="quiet-button" onClick={() => setScreen('title')}><ArrowLeft size={15} /> Title Menu</button>
-            <p className="gold-kicker">YOUR JOURNEY SO FAR</p><h1 id="saves-title">Save Slots</h1>
-            <div className="save-slot"><span>I</span><div><strong>Browser save</strong><small>Progress is stored from the in-game dashboard</small></div><button onClick={() => setScreen('game')}><Save size={14} /> Open</button></div>
-            <div className="save-slot"><span>II</span><div><strong>Empty slot</strong><small>A new path awaits</small></div><small>—</small></div>
-            <div className="save-slot"><span>III</span><div><strong>Empty slot</strong><small>A new path awaits</small></div><small>—</small></div>
-            <button className="primary-button full-button" onClick={beginChapter}>Begin a new journey <ArrowRight size={16} /></button>
-          </main>
+          <YggdrasilSaveSlots
+            savedSlots={savedSlots}
+            replacementSlot={replacementSlot}
+            onBack={returnToMenu}
+            onOpen={slot => { setSelectedSlot(slot); setScreen('game') }}
+            onCreate={beginNewJourney}
+            onReplaceRequest={setReplacementSlot}
+            onReplaceConfirm={beginNewJourney}
+            onReplaceCancel={() => setReplacementSlot(null)}
+          />
         )}
 
         {screen === 'credits' && (
