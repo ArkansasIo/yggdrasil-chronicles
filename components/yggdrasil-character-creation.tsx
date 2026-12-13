@@ -33,7 +33,7 @@ export function YggdrasilCharacterCreation({ profile, step, onProfileChange, onS
       </header>
 
       <aside className="character-summary" aria-label="Character preview">
-        <Image className="character-portrait" src="/aelborn-portrait.png" width={96} height={112} alt={`${profile.race} character portrait`} priority />
+        <Image className="character-portrait" src="/yggdrasil-chronicles/aelborn-portrait.png" width={96} height={112} alt={`${profile.race} character portrait`} priority />
         <div className="character-summary-body">
           <span className="gold-kicker">{profile.race}</span>
           <h2>{profile.className}</h2>
