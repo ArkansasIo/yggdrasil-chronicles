@@ -43,7 +43,7 @@ export function YggdrasilPrologue({ page, onPageChange, onEditCharacter, onEnter
       <header className="prologue-heading">
         <div><p className="gold-kicker">Prologue · {page + 1} / {prologuePages.length}</p><h1 id="prologue-title">{story.title}</h1></div>
       </header>
-      <Image className="prologue-image" src="/yggdrasil-grove.png" width={1000} height={620} alt="A lantern-lit path through the forest beneath Yggdrasil" priority />
+      <Image className="prologue-image" src="/yggdrasil-chronicles/yggdrasil-grove.png" width={1000} height={620} alt="A lantern-lit path through the forest beneath Yggdrasil" priority />
       <div className="narration-card"><strong>{story.speaker}</strong><p>{story.text}</p></div>
       <div className="prologue-controls">
         <button className="quiet-button" onClick={listen} aria-label="Listen to narration"><Volume2 size={15} /> Listen</button>
