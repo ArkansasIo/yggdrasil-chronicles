@@ -1,0 +1,9 @@
+export type Attribute = 'might' | 'agility' | 'vitality' | 'intellect' | 'spirit';
+export type ItemSlot = 'weapon' | 'head' | 'chest' | 'hands' | 'legs' | 'feet' | 'relic';
+export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
+export type Item = { id: string; name: string; slot: ItemSlot; rarity: Rarity; level: number; power: number; description: string };
+export type Enemy = { id: string; name: string; level: number; health: number; attack: number; xp: number; gold: number };
+export type Quest = { id: string; title: string; description: string; objective: string; progress: number; required: number; rewardXp: number; rewardGold: number; completed: boolean };
+export type Player = { name: string; level: number; xp: number; health: number; maxHealth: number; mana: number; maxMana: number; gold: number; attributes: Record<Attribute, number>; inventory: Item[]; equipment: Partial<Record<ItemSlot, Item>>; quests: Quest[]; defeated: string[] };
+export type GameState = { version: 1; player: Player; currentRealm: string; currentRegion: string; activeEnemy: Enemy | null; log: string[] };
+export type GameAction = { type: 'damage-player'; amount: number } | { type: 'damage-enemy'; amount: number } | { type: 'use-potion' } | { type: 'equip-item'; itemId: string } | { type: 'travel'; realmId: string; regionId: string } | { type: 'rest' };
