@@ -1,9 +1,10 @@
 'use client'
 
 import { useState } from 'react'
+import { GameDashboard } from '@/components/game-dashboard'
 import { ArrowLeft, ArrowRight, Volume2, VolumeX } from 'lucide-react'
 
-type Screen = 'menu' | 'chapter' | 'options' | 'saves' | 'credits'
+type Screen = 'menu' | 'chapter' | 'game' | 'options' | 'saves' | 'credits'
 
 const menuItems: { label: string; screen: Screen }[] = [
   { label: 'Start', screen: 'chapter' },
@@ -89,12 +90,14 @@ export function YggdrasilGame() {
             <div className="story-quote">“Find the seed before the last light fades.”</div>
             <div className="story-actions">
               <button className="menu-button story-back" onClick={returnToMenu}><ArrowLeft size={16} /> Back</button>
-              <button className="menu-button menu-button-primary story-next" onClick={() => setChapter(chapter + 1)}>
+              <button className="menu-button menu-button-primary story-next" onClick={() => setScreen('game')}>
                 <span>{chapter === 0 ? 'Continue story' : 'Begin your journey'}</span><ArrowRight size={16} />
               </button>
             </div>
           </section>
         )}
+
+        {screen === 'game' && <GameDashboard onExit={returnToMenu} />}
 
         {screen === 'options' && (
           <section className="settings-panel">
