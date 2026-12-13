@@ -64,10 +64,9 @@ export function YggdrasilGame() {
             <nav className="menu-list" aria-label="Main menu">
               {menuItems.map((item, index) => (
                 <button
-                  className={`menu-button ${index === 0 ? 'menu-button-primary' : ''} ${item.label === 'Continue' ? 'menu-button-disabled' : ''}`}
+                  className={`menu-button ${index === 0 ? 'menu-button-primary' : ''}`}
                   key={item.label}
-                  onClick={() => item.label === 'New Game' ? beginChapter() : setScreen(item.screen)}
-                  disabled={item.label === 'Continue'}
+                  onClick={() => item.label === 'New Game' ? beginChapter() : item.label === 'Continue' ? setScreen('game') : setScreen(item.screen)}
                 >
                   <span className="button-glyph" aria-hidden="true">◇</span>
                   <span>{item.label}</span>
