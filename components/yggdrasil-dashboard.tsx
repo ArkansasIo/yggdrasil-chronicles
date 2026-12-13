@@ -200,7 +200,7 @@ export function YggdrasilDashboard({ profile, hasSave, onSave, difficulty, onDif
       </header>
 
       <button className="hub-character-card" onClick={() => openPanel('Character Profile', 'CHARACTER')}>
-        <Image src="/aelborn-portrait.png" alt="Character portrait" width={52} height={56} />
+        <Image src="/yggdrasil-chronicles/aelborn-portrait.png" alt="Character portrait" width={52} height={56} />
         <span className="level-badge">{level}</span>
         <span className="hub-character-copy"><strong>{profile.name || 'The Unnamed'}</strong><small>{profile.race} · {profile.className}</small></span>
         <ChevronRight size={19} aria-hidden="true" />
@@ -360,7 +360,7 @@ export function YggdrasilDashboard({ profile, hasSave, onSave, difficulty, onDif
                 </>
               ) : panel.title === 'Character Profile' ? (
                 <>
-                  <div className="profile-panel"><Image src="/aelborn-portrait.png" alt="Character portrait" width={72} height={84} /><div><strong>{profile.name || 'The Unnamed'}</strong><p>{profile.race} · {profile.className}</p><small>Level 1 · First Lantern · Ashroot Reach</small></div></div>
+                  <div className="profile-panel"><Image src="/yggdrasil-chronicles/aelborn-portrait.png" alt="Character portrait" width={72} height={84} /><div><strong>{profile.name || 'The Unnamed'}</strong><p>{profile.race} · {profile.className}</p><small>Level 1 · First Lantern · Ashroot Reach</small></div></div>
                   <div className="fact-grid">{[['Health', '119 / 119'], ['Focus', '60 / 60'], ['Stamina', '55 / 55'], ['Ash', '140']].map(([label, value]) => <div key={label}><small>{label}</small><strong>{value}</strong></div>)}</div>
                 </>
               ) : panel.title === 'Save' || panel.title === 'Save Settings' ? (
