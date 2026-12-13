@@ -2,36 +2,32 @@
 
 import { useState } from 'react'
 import { GameDashboard } from '@/components/game-dashboard'
-import { ArrowLeft, ArrowRight, Volume2, VolumeX } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, Compass, Save, Volume2, VolumeX } from 'lucide-react'
 
-type Screen = 'menu' | 'chapter' | 'game' | 'options' | 'saves' | 'credits'
+type Screen = 'title' | 'chapter' | 'game' | 'options' | 'saves' | 'credits'
 
 const menuItems: { label: string; screen: Screen }[] = [
   { label: 'Start', screen: 'chapter' },
   { label: 'New Game', screen: 'chapter' },
-  { label: 'Continue', screen: 'chapter' },
+  { label: 'Continue', screen: 'game' },
   { label: 'Save Slots', screen: 'saves' },
   { label: 'Options', screen: 'options' },
   { label: 'Credits', screen: 'credits' },
 ]
 
 export function YggdrasilGame() {
-  const [screen, setScreen] = useState<Screen>('menu')
+  const [screen, setScreen] = useState<Screen>('title')
+  const [difficulty, setDifficulty] = useState('Normal')
   const [soundOn, setSoundOn] = useState(true)
   const [textSize, setTextSize] = useState('Standard')
-  const [chapter, setChapter] = useState(0)
 
-  const returnToMenu = () => setScreen('menu')
-  const beginChapter = () => {
-    setChapter(0)
-    setScreen('chapter')
-  }
+  const returnToMenu = () => setScreen('title')
+  const beginChapter = () => setScreen('chapter')
 
   return (
-    <main className="game-shell">
+    <div className="game-shell">
       <div className="forest-art" aria-hidden="true" />
       <div className="atmosphere" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
       <div className="game-frame">
         <header className="game-topbar">
           <button className="wordmark" onClick={returnToMenu} aria-label="Return to main menu">
@@ -46,8 +42,8 @@ export function YggdrasilGame() {
           </div>
         </header>
 
-        {screen === 'menu' && (
-          <section className="title-screen" aria-label="Main menu">
+        {screen === 'title' && (
+          <section className="title-screen" aria-labelledby="game-title">
             <div className="title-emblem" aria-hidden="true">
               <span className="emblem-orbit" />
               <svg viewBox="0 0 64 78" role="presentation">
@@ -66,7 +62,7 @@ export function YggdrasilGame() {
                 <button
                   className={`menu-button ${index === 0 ? 'menu-button-primary' : ''}`}
                   key={item.label}
-                  onClick={() => item.label === 'New Game' ? beginChapter() : item.label === 'Continue' ? setScreen('game') : setScreen(item.screen)}
+                  onClick={() => setScreen(item.screen)}
                 >
                   <span className="button-glyph" aria-hidden="true">◇</span>
                   <span>{item.label}</span>
@@ -81,8 +77,8 @@ export function YggdrasilGame() {
         {screen === 'chapter' && (
           <section className="story-panel" aria-live="polite">
             <button className="back-button" onClick={returnToMenu}><ArrowLeft size={16} /> Main menu</button>
-            <div className="chapter-kicker"><span>Prologue</span><i>✦</i><span>{chapter === 0 ? 'The First Fracture' : 'A Voice Beneath the Roots'}</span></div>
-            <h2 className="panel-title">{chapter === 0 ? 'When the sky broke' : 'The old song stirs'}</h2>
+            <div className="chapter-kicker"><span>Prologue</span><i>✦</i><span>The First Fracture</span></div>
+            <h2 className="panel-title">When the sky broke</h2>
             <div className="story-divider"><span /></div>
             <p className="story-copy">On the night the stars went dark, the world-tree shuddered. Across the Nine Realms, its golden leaves turned to ash—and something ancient began to wake beneath the roots.</p>
             <p className="story-copy">You remember the sound. A distant bell, ringing from a place that should not exist.</p>
@@ -90,7 +86,7 @@ export function YggdrasilGame() {
             <div className="story-actions">
               <button className="menu-button story-back" onClick={returnToMenu}><ArrowLeft size={16} /> Back</button>
               <button className="menu-button menu-button-primary story-next" onClick={() => setScreen('game')}>
-                <span>{chapter === 0 ? 'Continue story' : 'Begin your journey'}</span><ArrowRight size={16} />
+                <span>Begin your journey</span><ArrowRight size={16} />
               </button>
             </div>
           </section>
@@ -99,51 +95,36 @@ export function YggdrasilGame() {
         {screen === 'game' && <GameDashboard onExit={returnToMenu} />}
 
         {screen === 'options' && (
-          <section className="settings-panel">
-            <button className="back-button" onClick={returnToMenu}><ArrowLeft size={16} /> Main menu</button>
-            <p className="eyebrow panel-eyebrow">Make yourself at home</p>
-            <h2 className="panel-title">Options</h2>
-            <div className="story-divider"><span /></div>
-            <div className="setting-row">
-              <div><strong>Sound</strong><small>Ambient music and world sounds</small></div>
-              <button className={`toggle ${soundOn ? 'toggle-on' : ''}`} onClick={() => setSoundOn(!soundOn)} aria-label="Sound" aria-pressed={soundOn}><span /></button>
-            </div>
-            <div className="setting-row">
-              <div><strong>Text size</strong><small>Adjust story readability</small></div>
-              <div className="setting-select">
-                {['Standard', 'Large'].map(size => <button key={size} className={textSize === size ? 'selected' : ''} onClick={() => setTextSize(size)} aria-pressed={textSize === size}>{size}</button>)}
-              </div>
-            </div>
-            <button className="menu-button menu-button-primary panel-return" onClick={returnToMenu}>Return to the world</button>
-          </section>
+          <main className="standalone-panel" aria-labelledby="options-title">
+            <button className="quiet-button" onClick={() => setScreen('title')}><ArrowLeft size={15} /> Title Menu</button>
+            <p className="gold-kicker"><Compass size={14} /> GAME SETTINGS</p><h1 id="options-title">Options</h1>
+            <div className="setting-option"><span><strong>Sound</strong><small>Ambient music and world sounds</small></span><button className={soundOn ? 'switch is-on' : 'switch'} onClick={() => setSoundOn(!soundOn)} aria-pressed={soundOn} aria-label="Toggle sound"><i />{soundOn ? <Volume2 size={14} /> : <VolumeX size={14} />}</button></div>
+            <div className="setting-option"><span><strong>Text size</strong><small>Adjust story readability</small></span><div className="segmented-control">{['Standard', 'Large'].map(option => <button key={option} className={textSize === option ? 'selected' : ''} onClick={() => setTextSize(option)} aria-pressed={textSize === option}>{option}</button>)}</div></div>
+            <div className="setting-option"><span><strong>Difficulty</strong><small>Current path · {difficulty}</small></span><button className="quiet-button" onClick={() => setDifficulty(difficulty === 'Normal' ? 'Story' : 'Normal')}>{difficulty}</button></div>
+            <button className="primary-button full-button" onClick={() => setScreen('title')}>Save Settings <Check size={16} /></button>
+          </main>
         )}
 
         {screen === 'saves' && (
-          <section className="settings-panel">
-            <button className="back-button" onClick={returnToMenu}><ArrowLeft size={16} /> Main menu</button>
-            <p className="eyebrow panel-eyebrow">Your journey so far</p>
-            <h2 className="panel-title">Save slots</h2>
-            <div className="story-divider"><span /></div>
-            <div className="save-slot"><span className="save-number">I</span><div><strong>Empty slot</strong><small>Your story has yet to begin</small></div><span className="save-status">—</span></div>
-            <div className="save-slot save-slot-muted"><span className="save-number">II</span><div><strong>Empty slot</strong><small>A new path awaits</small></div><span className="save-status">—</span></div>
-            <div className="save-slot save-slot-muted"><span className="save-number">III</span><div><strong>Empty slot</strong><small>A new path awaits</small></div><span className="save-status">—</span></div>
-            <button className="menu-button menu-button-primary panel-return" onClick={beginChapter}>Begin a new journey</button>
-          </section>
+          <main className="standalone-panel" aria-labelledby="saves-title">
+            <button className="quiet-button" onClick={() => setScreen('title')}><ArrowLeft size={15} /> Title Menu</button>
+            <p className="gold-kicker">YOUR JOURNEY SO FAR</p><h1 id="saves-title">Save Slots</h1>
+            <div className="save-slot"><span>I</span><div><strong>Browser save</strong><small>Progress is stored from the in-game dashboard</small></div><button onClick={() => setScreen('game')}><Save size={14} /> Open</button></div>
+            <div className="save-slot"><span>II</span><div><strong>Empty slot</strong><small>A new path awaits</small></div><small>—</small></div>
+            <div className="save-slot"><span>III</span><div><strong>Empty slot</strong><small>A new path awaits</small></div><small>—</small></div>
+            <button className="primary-button full-button" onClick={beginChapter}>Begin a new journey <ArrowRight size={16} /></button>
+          </main>
         )}
 
         {screen === 'credits' && (
-          <section className="settings-panel credits-panel">
-            <button className="back-button" onClick={returnToMenu}><ArrowLeft size={16} /> Main menu</button>
-            <p className="eyebrow panel-eyebrow">The hands behind the tale</p>
-            <h2 className="panel-title">Credits</h2>
-            <div className="story-divider"><span /></div>
-            <div className="credit-list"><span>Created with care by</span><strong>The Rootlight Studio</strong><span>Inspired by the old stories</span><strong>For all who still believe in wonder</strong></div>
-            <button className="menu-button menu-button-primary panel-return" onClick={returnToMenu}>Return to the world</button>
-          </section>
+          <main className="standalone-panel credits-screen" aria-labelledby="credits-title">
+            <button className="quiet-button" onClick={() => setScreen('title')}><ArrowLeft size={15} /> Title Menu</button>
+            <p className="gold-kicker"><BookOpen size={14} /> THE HANDS BEHIND THE TALE</p><h1 id="credits-title">Credits</h1>
+            <p>Created with care by</p><strong>The Rootlight Studio</strong><p>Inspired by the old stories</p><strong>For all who still believe in wonder</strong>
+            <button className="primary-button full-button" onClick={() => setScreen('title')}>Return to Title Menu</button>
+          </main>
         )}
-
-        <footer className="game-footer"><span>ROOTLIGHT ENGINE</span><span className="footer-divider">·</span><span>v. 1.1.0</span></footer>
       </div>
-    </main>
+    </div>
   )
 }
