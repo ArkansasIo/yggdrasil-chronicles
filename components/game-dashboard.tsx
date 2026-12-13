@@ -2,12 +2,13 @@
 import { useEffect,useMemo,useReducer,useState } from 'react';
 import { Backpack,Heart,Map,ScrollText,Shield,Sword,Save,BedDouble } from 'lucide-react';
 import { REALMS } from '@/lib/game/data';
-import { createNewGame,reduceGame,rewardQuest,spawnEnemy,xpToNextLevel } from '@/lib/game/engine';
+import { createNewGame,reduceGame,xpToNextLevel } from '@/lib/game/engine';
 import { loadGame,saveGame } from '@/lib/game/storage';
 type Tab='world'|'character'|'inventory'|'quests'|'map';
 export function GameDashboard({onExit}:{onExit?:()=>void}) {
- const [state,dispatch]=useReducer(reduceGame,undefined,()=>loadGame()??createNewGame());
+ const [state,dispatch]=useReducer(reduceGame,undefined,()=>createNewGame());
  const [tab,setTab]=useState<Tab>('world');const [notice,setNotice]=useState('Your journey awaits.');
+ useEffect(()=>{const saved=loadGame();if(saved)dispatch({type:'restore-save',state:saved});},[]);
  
  const realm=useMemo(()=>REALMS.find(r=>r.id===state.currentRealm)??REALMS[0],[state.currentRealm]);
  const attack=()=>{if(!state.activeEnemy)return;const damage=7+state.player.attributes.might+(state.player.equipment.weapon?.power??0);const after=reduceGame(state,{type:'damage-enemy',amount:damage});if(after.activeEnemy)dispatch({type:'damage-player',amount:after.activeEnemy.attack});dispatch({type:'damage-enemy',amount:damage});};
