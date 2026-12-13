@@ -261,7 +261,7 @@ export function YggdrasilDashboard({ profile, hasSave, onSave, difficulty, onDif
               ) : panel.title === 'Open World' || panel.title === 'Regions & Travel' ? (
                 <>
                   <p className="dialog-intro">The roots hold a handful of roads open. Choose a discovered place to set your route.</p>
-                  <figure className="world-map-figure"><Image src="/ashroot-reach-map.png" alt="Illustrated map of Ashroot Reach, the Thorn Gate, and the root roads of the Shattered Realms" width={1200} height={800} className="world-map-art" /><figcaption>THE OLD ROOTWAYS · ASHROOT REACH</figcaption></figure>
+                  <figure className="world-map-figure"><Image src="/yggdrasil-chronicles/ashroot-reach-map.png" alt="Illustrated map of Ashroot Reach, the Thorn Gate, and the root roads of the Shattered Realms" width={1200} height={800} className="world-map-art" /><figcaption>THE OLD ROOTWAYS · ASHROOT REACH</figcaption></figure>
                   <div className="region-list">{worldRegions.map(region => <div className={currentRegion === region.name ? 'region-row current' : 'region-row'} key={region.name}><span><strong>{region.name}</strong><small>{region.note}</small></span><button disabled={region.status !== 'Open' || currentRegion === region.name} onClick={() => travelToRegion(region.name)}>{currentRegion === region.name ? 'Here' : region.status === 'Open' ? 'Set route' : 'Veiled'}</button></div>)}</div>
                   {activityNotice && <p className="save-notice" role="status">{activityNotice}</p>}
                 </>
