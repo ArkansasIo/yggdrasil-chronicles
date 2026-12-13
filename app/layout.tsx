@@ -5,24 +5,8 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Yggdrasil Chronicles — The Shattered Realms',
   description: 'A tale written in the roots of the world. Enter the Shattered Realms in Yggdrasil Chronicles.',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+  generator: 'Rootlight Engine',
+  icons: { icon: '/icon.svg' },
 }
 
 export const viewport: Viewport = {
