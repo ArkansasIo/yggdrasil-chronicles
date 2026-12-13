@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Yggdrasil Chronicles — The Shattered Realms',
   description: 'A tale written in the roots of the world. Enter the Shattered Realms in Yggdrasil Chronicles.',
   generator: 'Rootlight Engine',
-  icons: { icon: '/icon.svg' },
+  icons: { icon: '/yggdrasil-chronicles/icon.svg' },
 }
 
 export const viewport: Viewport = {
