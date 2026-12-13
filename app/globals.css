@@ -83,14 +83,14 @@ button { font: inherit; }
 .title-rule { display: flex; align-items: center; gap: 10px; width: 164px; margin: 17px 0 15px; color: #c29a4c; }
 .title-rule span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(208, 171, 94, .7)); }
 .title-rule span:last-child { transform: rotate(180deg); }
-.title-rule i { font-size: 10px; font-style: normal; }
+.title-rule i { width: 7px; height: 7px; border: 1px solid #c29a4c; font-size: 0; font-style: normal; transform: rotate(45deg); }
 .menu-list { display: flex; flex-direction: column; gap: 8px; width: min(100%, 276px); }
 .menu-button { position: relative; display: flex; min-height: 46px; align-items: center; justify-content: space-between; gap: 10px; padding: 0 11px; border: 1px solid rgba(189, 147, 66, .67); border-radius: 10px; outline: 1px solid rgba(17, 15, 11, .86); outline-offset: -4px; background: linear-gradient(100deg, rgba(12, 13, 12, .89), rgba(28, 24, 17, .86), rgba(12, 13, 12, .9)); box-shadow: 0 4px 18px rgba(0, 0, 0, .35), inset 0 0 16px rgba(211, 167, 81, .05); color: #f0e5d0; font-family: var(--font-serif); font-size: 16px; cursor: pointer; transition: border-color .18s ease, color .18s ease, background .18s ease, transform .18s ease; }
 .menu-button > span:nth-child(2) { flex: 1; }
 .menu-button:hover:not(:disabled), .menu-button:focus-visible:not(:disabled) { border-color: #e0be71; background: linear-gradient(100deg, rgba(51, 39, 19, .94), rgba(74, 53, 23, .93), rgba(40, 31, 18, .94)); color: #ffe8a9; transform: translateY(-1px); }
 .menu-button:focus-visible, .sound-button:focus-visible, .back-button:focus-visible, .wordmark:focus-visible { outline: 2px solid #f1d184; outline-offset: 3px; }
 .menu-button-primary { border-color: #d0a849; background: linear-gradient(100deg, rgba(49, 37, 17, .95), rgba(64, 46, 18, .92), rgba(44, 33, 17, .96)); color: #fff0c9; }
-.button-glyph { color: #d9b45f; font-family: var(--font-sans); font-size: 12px; }
+.button-glyph { width: 7px; height: 7px; border: 1px solid #d9b45f; color: transparent; font-size: 0; transform: rotate(45deg); }
 .menu-button-disabled { color: rgba(234, 221, 195, .48); cursor: not-allowed; }
 .menu-footnote { margin: 18px 0 0; color: rgba(214, 204, 182, .67); font-size: 9px; letter-spacing: .07em; }
 .game-footer { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 27px; color: rgba(218, 204, 174, .58); font-size: 8px; letter-spacing: .19em; }
@@ -99,7 +99,7 @@ button { font: inherit; }
 .story-panel, .settings-panel { display: flex; flex: 1; flex-direction: column; justify-content: center; width: min(100%, 550px); margin: 0 auto; padding: 34px 5px; }
 .back-button { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; margin-bottom: 28px; padding: 0 12px; border: 1px solid rgba(219, 186, 112, .36); background: rgba(6, 10, 11, .55); color: #e8d9b9; font-family: var(--font-serif); font-size: 14px; cursor: pointer; }
 .chapter-kicker { display: flex; align-items: center; gap: 10px; color: #d3b36b; font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
-.chapter-kicker i { color: #d9b75e; font-size: 12px; font-style: normal; }
+.chapter-kicker i { width: 7px; height: 7px; border: 1px solid #d9b75e; color: transparent; font-size: 0; font-style: normal; transform: rotate(45deg); }
 .panel-title { margin: 11px 0 0; color: #f2e4ca; font-family: var(--font-serif); font-size: clamp(36px, 11vw, 52px); font-weight: 500; line-height: 1.05; }
 .story-divider { display: flex; align-items: center; gap: 10px; width: 100%; margin: 17px 0 22px; }
 .story-divider::before, .story-divider::after { flex: 1; height: 1px; background: rgba(203, 163, 84, .4); content: ''; }

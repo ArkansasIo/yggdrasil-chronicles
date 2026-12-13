@@ -104,12 +104,12 @@ export function YggdrasilGame() {
             <div className="story-divider"><span /></div>
             <div className="setting-row">
               <div><strong>Sound</strong><small>Ambient music and world sounds</small></div>
-              <button className={`toggle ${soundOn ? 'toggle-on' : ''}`} onClick={() => setSoundOn(!soundOn)} aria-pressed={soundOn}><span /></button>
+              <button className={`toggle ${soundOn ? 'toggle-on' : ''}`} onClick={() => setSoundOn(!soundOn)} aria-label="Sound" aria-pressed={soundOn}><span /></button>
             </div>
             <div className="setting-row">
               <div><strong>Text size</strong><small>Adjust story readability</small></div>
               <div className="setting-select">
-                {['Standard', 'Large'].map(size => <button key={size} className={textSize === size ? 'selected' : ''} onClick={() => setTextSize(size)}>{size}</button>)}
+                {['Standard', 'Large'].map(size => <button key={size} className={textSize === size ? 'selected' : ''} onClick={() => setTextSize(size)} aria-pressed={textSize === size}>{size}</button>)}
               </div>
             </div>
             <button className="menu-button menu-button-primary panel-return" onClick={returnToMenu}>Return to the world</button>
