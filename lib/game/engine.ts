@@ -19,6 +19,8 @@ function awardXp(state:GameState,amount:number):GameState {
 }
 export function reduceGame(state:GameState,action:GameAction):GameState {
  switch(action.type){
+ case 'spawn-enemy': return spawnEnemy(state);
+ case 'claim-quest': return rewardQuest(state,action.questId);
  case 'damage-player': return log({...state,player:{...state.player,health:Math.max(0,state.player.health-Math.max(0,action.amount))}},'You take '+action.amount+' damage.');
  case 'damage-enemy': {
   if(!state.activeEnemy)return state; const hp=Math.max(0,state.activeEnemy.health-Math.max(0,action.amount));
