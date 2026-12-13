@@ -51,7 +51,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--primary); o
 .forest-art, .atmosphere, .grain { position: absolute; inset: 0; pointer-events: none; }
 .forest-art {
   z-index: -3;
-  background-image: url('/yggdrasil-forest.svg');
+  background-image: url('/yggdrasil-chronicles/yggdrasil-forest.svg');
   background-size: cover;
   background-position: center 42%;
   transform: scale(1.015);
