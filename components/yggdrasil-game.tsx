@@ -142,7 +142,7 @@ export function YggdrasilGame() {
           </section>
         )}
 
-        <footer className="game-footer"><span>ROOTLIGHT ENGINE</span><span className="footer-divider">·</span><span>v. 1.0.4</span></footer>
+        <footer className="game-footer"><span>ROOTLIGHT ENGINE</span><span className="footer-divider">·</span><span>v. 1.1.0</span></footer>
       </div>
     </main>
   )
