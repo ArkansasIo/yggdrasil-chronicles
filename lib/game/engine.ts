@@ -26,7 +26,7 @@ export function reduceGame(state:GameState,action:GameAction):GameState {
  case 'damage-enemy': {
   if(!state.activeEnemy)return state; const hp=Math.max(0,state.activeEnemy.health-Math.max(0,action.amount));
   if(hp>0)return {...state,activeEnemy:{...state.activeEnemy,health:hp}};
-  const enemy=state.activeEnemy;let next={...state,activeEnemy:null,player:{...state.player,gold:state.player.gold+enemy.gold,defeated:[...state.player.defeated,enemy.id],quests:state.player.quests.map(q=>{const match=(enemy.id==='mossling'&&q.id==='first-roots')||(enemy.id==='thornwolf'&&q.id==='wolf-trouble');const progress=match?Math.min(q.required,q.progress+1):q.progress;return {...q,progress,completed:progress>=q.required};})}};
+  const enemy=state.activeEnemy;let next:GameState={...state,activeEnemy:null,player:{...state.player,gold:state.player.gold+enemy.gold,defeated:[...state.player.defeated,enemy.id],quests:state.player.quests.map(q=>{const match=(enemy.id==='mossling'&&q.id==='first-roots')||(enemy.id==='thornwolf'&&q.id==='wolf-trouble');const progress=match?Math.min(q.required,q.progress+1):q.progress;return {...q,progress,completed:progress>=q.required};})}};
   next=awardXp(next,enemy.xp);return log(next,'Victory over '+enemy.name+'! +'+enemy.xp+' XP, +'+enemy.gold+' gold.');
  }
  case 'use-potion': return state.player.gold<10||state.player.health===state.player.maxHealth?log(state,'A healing draught costs 10 gold and is only useful when wounded.'):log({...state,player:{...state.player,health:Math.min(state.player.maxHealth,state.player.health+45),gold:state.player.gold-10}},'You recover 45 health.');
